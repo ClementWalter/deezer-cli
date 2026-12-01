@@ -20,7 +20,7 @@ uv run claudine/scripts/link_clis.py            # put `deezer` on $PATH
 deezer login                                     # import + validate the arl cookie
 ```
 
-`login` needs you to be logged into deezer.com in Chrome/Arc/Brave/Edge first.
+`login` needs you to be logged into deezer.com in Chrome/Arc/Brave/Edge/Dia first.
 `$DEEZER_ARL` overrides the saved cookie.
 
 ## Usage
