@@ -43,7 +43,7 @@ Discovery commands need **no** login. Account commands need the `arl` cookie:
 
 ```bash
 deezer login              # extract arl from a logged-in Chromium browser + validate
-deezer login --source arc # only try one browser (chrome/arc/brave/edge)
+deezer login --source arc # only try one browser (chrome/arc/brave/edge/dia)
 deezer auth               # manual fallback: paste the arl value (hidden input)
 deezer whoami             # verify the saved session
 ```

@@ -27,7 +27,7 @@ can answer:
   `deezer.getUserData` — this client fetches and caches it automatically.
 
 The `arl` cookie is read straight from a locally logged-in Chromium browser
-(Chrome/Arc/Brave/Edge) by decrypting its cookie store with the app's macOS
+(Chrome/Arc/Brave/Edge/Dia) by decrypting its cookie store with the app's macOS
 keychain key — the same trick notion-cli / rentalready-cli use — so there is
 nothing to paste. `DEEZER_ARL` overrides.
 """
@@ -85,6 +85,7 @@ COOKIE_SOURCES = [
     ("arc", "~/Library/Application Support/Arc/User Data/Default/Cookies", "Arc Safe Storage"),
     ("brave", "~/Library/Application Support/BraveSoftware/Brave-Browser/Default/Cookies", "Brave Safe Storage"),
     ("edge", "~/Library/Application Support/Microsoft Edge/Default/Cookies", "Microsoft Edge Safe Storage"),
+    ("dia", "~/Library/Application Support/Dia/User Data/Default/Cookies", "Dia Safe Storage"),
 ]
 
 
@@ -541,7 +542,7 @@ def _fmt_track_gw(t: dict) -> str:
 
 
 NO_SESSION_MESSAGE = (
-    "Not connected to a Deezer account. Log in at https://www.deezer.com in Chrome, Arc, Brave or Edge "
+    "Not connected to a Deezer account. Log in at https://www.deezer.com in Chrome, Arc, Brave, Edge or Dia "
     "on this computer, then retry: the session is read from the browser. If macOS asks to allow access "
     "to \"Chrome Safe Storage\" (or your browser's), click Always Allow. Or paste your arl cookie into "
     "the Deezer extension's settings (Claude Desktop → Settings → Extensions → Deezer). "
@@ -801,14 +802,14 @@ def cli():
 
 # -- auth -------------------------------------------------------------------- #
 @cli.command(epilog="\b\nExamples:\n  deezer login\n  deezer login --source arc")
-@click.option("--source", help="Only try this browser (chrome/arc/brave/edge).")
+@click.option("--source", help="Only try this browser (chrome/arc/brave/edge/dia).")
 def login(source):
     """Import the `arl` cookie from a locally logged-in browser and validate it."""
     found = browser_session(source)
     if found is None:
         raise click.ClickException(
             "No valid `arl` cookie found in any local browser. Log into deezer.com "
-            "in Chrome/Arc/Brave/Edge first, then re-run `deezer login`."
+            "in Chrome/Arc/Brave/Edge/Dia first, then re-run `deezer login`."
         )
     label, _, u = found
     name = u.get("BLOG_NAME") or u.get("FIRSTNAME") or u.get("USER_ID")

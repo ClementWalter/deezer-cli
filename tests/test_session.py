@@ -94,6 +94,27 @@ def test_account_client_without_any_session_says_where_to_log_in(no_saved_sessio
         cli.get_client(require_account=True)
 
 
+def test_cookie_sources_include_dia():
+    assert ("dia", "~/Library/Application Support/Dia/User Data/Default/Cookies",
+            "Dia Safe Storage") in cli.COOKIE_SOURCES
+
+
+def test_iter_arls_unlocks_dia_with_its_keychain_item(monkeypatch, tmp_path):
+    store = tmp_path / "Cookies"
+    store.touch()
+    monkeypatch.setattr(cli, "COOKIE_SOURCES", [("dia", str(store), "Dia Safe Storage")])
+    asked = []
+    monkeypatch.setattr(cli, "_keychain_key", lambda service: asked.append(service) or None)
+    list(cli.iter_arls())
+    assert asked == ["Dia Safe Storage"]
+
+
+def test_login_source_dia_keeps_only_the_dia_cookie(monkeypatch, saved):
+    monkeypatch.setattr(cli, "iter_arls", lambda: iter([("chrome", "c"), ("dia", "d")]))
+    monkeypatch.setattr(cli.Deezer, "user_data", lambda self: {"USER_ID": 7})
+    assert cli.browser_session("dia")[1] == "d"
+
+
 def test_missing_session_names_the_extension_setting():
     assert "Deezer extension's settings" in cli.NO_SESSION_MESSAGE
 
